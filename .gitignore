@@ -1,0 +1,17 @@
+# Dataset & bobot model (jangan masuk Git)
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Python & uv environment (uv.lock WAJIB di-commit, .venv JANGAN)
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.DS_Store
