@@ -1,0 +1,44 @@
+[
+  {
+    "arch": "efficientnet_b0",
+    "test_metrics": {
+      "calories": {
+        "mae": 54.24,
+        "rmse": 80.85
+      },
+      "protein": {
+        "mae": 5.54,
+        "rmse": 9.11
+      },
+      "fat": {
+        "mae": 3.82,
+        "rmse": 5.83
+      },
+      "carb": {
+        "mae": 5.91,
+        "rmse": 9.03
+      }
+    }
+  },
+  {
+    "arch": "resnet18",
+    "test_metrics": {
+      "calories": {
+        "mae": 55.66,
+        "rmse": 81.01
+      },
+      "protein": {
+        "mae": 5.64,
+        "rmse": 9.01
+      },
+      "fat": {
+        "mae": 4.25,
+        "rmse": 6.46
+      },
+      "carb": {
+        "mae": 6.01,
+        "rmse": 8.78
+      }
+    }
+  }
+]
