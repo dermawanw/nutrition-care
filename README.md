@@ -8,7 +8,7 @@ Estimasi kalori, protein, lemak, dan karbohidrat dari foto makanan (Nutrition5k)
    - macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 2. Clone & sync environment:
    ```bash
-   git clone [https://github.com/dermawanw/nutrition-care.git](https://github.com/dermawanw/nutrition-care.git)
+   git clone https://github.com/dermawanw/nutrition-care.git
    cd nutrition-care
 
    # Untuk tim App / Laporan (tanpa GPU NVIDIA):
