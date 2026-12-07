@@ -1,43 +1,161 @@
 [
   {
+    "run_name": "e2_effnet_scratch",
     "arch": "efficientnet_b0",
+    "config": {
+      "run_name": "e2_effnet_scratch",
+      "arch": "efficientnet_b0",
+      "pretrained": false,
+      "augmentation": true,
+      "lr": 0.0003,
+      "batch_size": 32,
+      "epochs": 20
+    },
+    "num_params": 4012672,
+    "model_size_mb": 15.58,
+    "train_time_sec": 154.4,
+    "latency_cpu_ms": 13.28,
+    "latency_gpu_ms": 5.62,
     "test_metrics": {
       "calories": {
-        "mae": 54.24,
-        "rmse": 80.85
+        "mae": 77.78,
+        "rmse": 113.03,
+        "r2": 0.7156
       },
       "protein": {
-        "mae": 5.54,
-        "rmse": 9.11
+        "mae": 8.14,
+        "rmse": 12.13,
+        "r2": 0.5931
       },
       "fat": {
-        "mae": 3.82,
-        "rmse": 5.83
+        "mae": 5.85,
+        "rmse": 8.98,
+        "r2": 0.5971
       },
       "carb": {
-        "mae": 5.91,
-        "rmse": 9.03
+        "mae": 9.66,
+        "rmse": 14.14,
+        "r2": 0.3407
       }
     }
   },
   {
-    "arch": "resnet18",
+    "run_name": "e3_effnet_no_aug",
+    "arch": "efficientnet_b0",
+    "config": {
+      "run_name": "e3_effnet_no_aug",
+      "arch": "efficientnet_b0",
+      "pretrained": true,
+      "augmentation": false,
+      "lr": 0.0003,
+      "batch_size": 32,
+      "epochs": 20
+    },
+    "num_params": 4012672,
+    "model_size_mb": 15.58,
+    "train_time_sec": 154.61,
+    "latency_cpu_ms": 11.78,
+    "latency_gpu_ms": 5.52,
     "test_metrics": {
       "calories": {
-        "mae": 55.66,
-        "rmse": 81.01
+        "mae": 61.01,
+        "rmse": 91.4,
+        "r2": 0.814
       },
       "protein": {
-        "mae": 5.64,
-        "rmse": 9.01
+        "mae": 5.87,
+        "rmse": 9.66,
+        "r2": 0.7419
       },
       "fat": {
-        "mae": 4.25,
-        "rmse": 6.46
+        "mae": 4.47,
+        "rmse": 6.81,
+        "r2": 0.768
       },
       "carb": {
-        "mae": 6.01,
-        "rmse": 8.78
+        "mae": 6.48,
+        "rmse": 9.86,
+        "r2": 0.6797
+      }
+    }
+  },
+  {
+    "run_name": "efficientnet_b0",
+    "arch": "efficientnet_b0",
+    "config": {
+      "run_name": "efficientnet_b0",
+      "arch": "efficientnet_b0",
+      "pretrained": true,
+      "augmentation": true,
+      "lr": 0.0003,
+      "batch_size": 32,
+      "epochs": 20
+    },
+    "num_params": 4012672,
+    "model_size_mb": 15.58,
+    "train_time_sec": 156.05,
+    "latency_cpu_ms": 22.37,
+    "latency_gpu_ms": 6.05,
+    "test_metrics": {
+      "calories": {
+        "mae": 54.24,
+        "rmse": 80.85,
+        "r2": 0.8545
+      },
+      "protein": {
+        "mae": 5.54,
+        "rmse": 9.11,
+        "r2": 0.7703
+      },
+      "fat": {
+        "mae": 3.82,
+        "rmse": 5.83,
+        "r2": 0.83
+      },
+      "carb": {
+        "mae": 5.91,
+        "rmse": 9.03,
+        "r2": 0.7313
+      }
+    }
+  },
+  {
+    "run_name": "resnet18",
+    "arch": "resnet18",
+    "config": {
+      "run_name": "resnet18",
+      "arch": "resnet18",
+      "pretrained": true,
+      "augmentation": true,
+      "lr": 0.0003,
+      "batch_size": 32,
+      "epochs": 20
+    },
+    "num_params": 11178564,
+    "model_size_mb": 42.72,
+    "train_time_sec": 139.66,
+    "latency_cpu_ms": 15.19,
+    "latency_gpu_ms": 2.35,
+    "test_metrics": {
+      "calories": {
+        "mae": 55.84,
+        "rmse": 81.85,
+        "r2": 0.8509
+      },
+      "protein": {
+        "mae": 5.61,
+        "rmse": 8.98,
+        "r2": 0.7773
+      },
+      "fat": {
+        "mae": 4.16,
+        "rmse": 6.42,
+        "r2": 0.794
+      },
+      "carb": {
+        "mae": 6.08,
+        "rmse": 8.82,
+        "r2": 0.7438
       }
     }
   }
