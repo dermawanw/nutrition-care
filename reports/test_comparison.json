@@ -14,8 +14,8 @@
     "num_params": 4012672,
     "model_size_mb": 15.58,
     "train_time_sec": 154.4,
-    "latency_cpu_ms": 13.28,
-    "latency_gpu_ms": 5.62,
+    "latency_cpu_ms": 17.57,
+    "latency_gpu_ms": 5.29,
     "test_metrics": {
       "calories": {
         "mae": 77.78,
@@ -54,8 +54,8 @@
     "num_params": 4012672,
     "model_size_mb": 15.58,
     "train_time_sec": 154.61,
-    "latency_cpu_ms": 11.78,
-    "latency_gpu_ms": 5.52,
+    "latency_cpu_ms": 13.11,
+    "latency_gpu_ms": 6.24,
     "test_metrics": {
       "calories": {
         "mae": 61.01,
@@ -94,8 +94,8 @@
     "num_params": 4012672,
     "model_size_mb": 15.58,
     "train_time_sec": 156.05,
-    "latency_cpu_ms": 22.37,
-    "latency_gpu_ms": 6.05,
+    "latency_cpu_ms": 18.33,
+    "latency_gpu_ms": 5.92,
     "test_metrics": {
       "calories": {
         "mae": 54.24,
@@ -116,46 +116,6 @@
         "mae": 5.91,
         "rmse": 9.03,
         "r2": 0.7313
-      }
-    }
-  },
-  {
-    "run_name": "resnet18",
-    "arch": "resnet18",
-    "config": {
-      "run_name": "resnet18",
-      "arch": "resnet18",
-      "pretrained": true,
-      "augmentation": true,
-      "lr": 0.0003,
-      "batch_size": 32,
-      "epochs": 20
-    },
-    "num_params": 11178564,
-    "model_size_mb": 42.72,
-    "train_time_sec": 139.66,
-    "latency_cpu_ms": 15.19,
-    "latency_gpu_ms": 2.35,
-    "test_metrics": {
-      "calories": {
-        "mae": 55.84,
-        "rmse": 81.85,
-        "r2": 0.8509
-      },
-      "protein": {
-        "mae": 5.61,
-        "rmse": 8.98,
-        "r2": 0.7773
-      },
-      "fat": {
-        "mae": 4.16,
-        "rmse": 6.42,
-        "r2": 0.794
-      },
-      "carb": {
-        "mae": 6.08,
-        "rmse": 8.82,
-        "r2": 0.7438
       }
     }
   }

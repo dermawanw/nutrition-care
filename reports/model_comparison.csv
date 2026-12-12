@@ -1,5 +1,4 @@
 run_name,arch,params_M,size_MB,train_s,cpu_ms,gpu_ms,cal_MAE,cal_RMSE,cal_R2,pro_MAE,fat_MAE,carb_MAE
-efficientnet_b0,efficientnet_b0,4.01,15.58,156.05,22.37,6.05,54.24,80.85,0.8545,5.54,3.82,5.91
-resnet18,resnet18,11.18,42.72,139.66,15.19,2.35,55.84,81.85,0.8509,5.61,4.16,6.08
-e3_effnet_no_aug,efficientnet_b0,4.01,15.58,154.61,11.78,5.52,61.01,91.4,0.814,5.87,4.47,6.48
-e2_effnet_scratch,efficientnet_b0,4.01,15.58,154.4,13.28,5.62,77.78,113.03,0.7156,8.14,5.85,9.66
+efficientnet_b0,efficientnet_b0,4.01,15.58,156.05,18.33,5.92,54.24,80.85,0.8545,5.54,3.82,5.91
+e3_effnet_no_aug,efficientnet_b0,4.01,15.58,154.61,13.11,6.24,61.01,91.4,0.814,5.87,4.47,6.48
+e2_effnet_scratch,efficientnet_b0,4.01,15.58,154.4,17.57,5.29,77.78,113.03,0.7156,8.14,5.85,9.66
