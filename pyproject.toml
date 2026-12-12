@@ -5,12 +5,15 @@ description = "Food nutrition estimation using Deep Learning (Nutrition5k)"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
+    "fastapi>=0.168.0",
     "matplotlib",
     "numpy",
     "pandas",
     "pillow",
+    "python-multipart>=0.0.34",
     "scikit-learn",
     "streamlit",
+    "uvicorn>=0.55.0",
 ]
 
 [project.optional-dependencies]
@@ -18,7 +21,12 @@ cpu = ["torch", "torchvision"]
 cuda = ["torch", "torchvision"]
 
 [dependency-groups]
-dev = ["ipykernel"]
+dev = [
+    "ipykernel",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "onnxscript>=0.7.2",
+]
 
 [tool.uv]
 conflicts = [
