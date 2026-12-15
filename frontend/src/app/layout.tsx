@@ -11,15 +11,15 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Nutrition Care | Estimasi Nutrisi Foto Makanan",
+  title: "Nutrition Care | Estimasi Kalori & Makronutrisi",
   description:
-    "Estimasi kalori, protein, lemak, dan karbohidrat dari foto piring makanan menggunakan model EfficientNet-B0 (ONNX Runtime).",
+    "Estimasi kalori, protein, lemak, dan karbohidrat dari satu foto piring makanan menggunakan EfficientNet-B0 (ONNX Runtime).",
 };
 
 export default function RootLayout({
@@ -35,7 +35,7 @@ export default function RootLayout({
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#F7F8FA] font-sans text-[#0F172A] antialiased"
+        className="min-h-screen bg-[#EAECE7] font-sans text-[#14231B] antialiased"
       >
         {children}
       </body>
