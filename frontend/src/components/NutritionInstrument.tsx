@@ -368,7 +368,7 @@ export function NutritionInstrument({
   ];
 
   return (
-    <div className="relative mx-auto flex max-w-[1160px] flex-col overflow-hidden rounded-[28px] border border-[#DCE2D8] bg-[#F6F8F4] px-5 pt-6 pb-8 sm:px-8 sm:pt-7 sm:pb-9">
+    <div className="relative mx-auto flex min-h-screen max-w-[1160px] flex-col overflow-hidden bg-[#F6F8F4] px-4 pt-4 pb-8 sm:min-h-0 sm:rounded-[28px] sm:border sm:border-[#DCE2D8] sm:px-8 sm:pt-7 sm:pb-9">
       {/* Ilustrasi makanan kartun kanan atas menyatu dengan latar */}
       <div
         aria-hidden="true"
@@ -385,13 +385,13 @@ export function NutritionInstrument({
         />
       </div>
 
-      {/* Header menyatu tanpa strip batas */}
-      <header className="relative z-20 flex flex-wrap items-center justify-between gap-4">
+      {/* Header responsif: 2 baris rapi di HP, 1 baris di tablet/desktop */}
+      <header className="relative z-20 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <a
           href="#analisis"
-          className="inline-flex h-11 items-center gap-3 text-xl font-bold tracking-[-0.02em] text-[#14231B]"
+          className="order-1 inline-flex h-10 items-center gap-2.5 text-lg font-bold tracking-[-0.02em] text-[#14231B] sm:h-11 sm:gap-3 sm:text-xl"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white border border-[#E3E8DF] text-[#14231B]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E3E8DF] bg-white text-[#14231B]">
             <svg
               width="20"
               height="20"
@@ -427,11 +427,11 @@ export function NutritionInstrument({
 
         <nav
           aria-label="Navigasi utama"
-          className="flex flex-wrap items-center gap-2"
+          className="order-3 flex w-full items-center gap-2 border-t border-[#E3E8DF] pt-3 sm:order-2 sm:w-auto sm:border-0 sm:pt-0"
         >
           <a
             href="#analisis"
-            className="inline-flex h-11 items-center rounded-full bg-[#A3E635] px-5 text-sm font-semibold text-[#14231B] transition-colors duration-150 hover:bg-[#96DA28]"
+            className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-[#A3E635] px-4 text-sm font-semibold text-[#14231B] transition-colors duration-150 hover:bg-[#96DA28] sm:h-11 sm:flex-none sm:px-5"
           >
             Analisis
           </a>
@@ -439,7 +439,7 @@ export function NutritionInstrument({
             href={`${apiBaseUrl}/docs`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center rounded-full px-4 text-sm font-medium text-[#526058] transition-colors duration-150 hover:bg-white/80 hover:text-[#14231B]"
+            className="inline-flex h-10 flex-1 items-center justify-center rounded-full border border-[#DCE2D8] bg-white px-4 text-sm font-medium text-[#526058] transition-colors duration-150 hover:bg-white/80 hover:text-[#14231B] sm:h-11 sm:flex-none sm:border-0 sm:bg-transparent"
           >
             Dokumentasi API
           </a>
@@ -454,11 +454,11 @@ export function NutritionInstrument({
               ? "Salin hasil prediksi JSON"
               : "Analisis foto terlebih dahulu untuk menyalin JSON"
           }
-          className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[#DCE2D8] bg-white px-4 text-sm font-medium text-[#14231B] transition-colors duration-150 hover:border-[#163B29] disabled:cursor-not-allowed disabled:opacity-50"
+          className="order-2 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#DCE2D8] bg-white px-3.5 text-xs font-medium text-[#14231B] transition-colors duration-150 hover:border-[#163B29] disabled:cursor-not-allowed disabled:opacity-50 sm:order-3 sm:h-11 sm:gap-2 sm:px-4 sm:text-sm"
         >
           <svg
-            width="18"
-            height="18"
+            width="16"
+            height="16"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -466,23 +466,23 @@ export function NutritionInstrument({
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="shrink-0"
+            className="shrink-0 sm:h-[18px] sm:w-[18px]"
           >
             <rect x="9" y="9" width="13" height="13" rx="2" />
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
           </svg>
-          <span>{copied ? "JSON Tersalin" : "Salin JSON"}</span>
+          <span>{copied ? "Tersalin" : "Salin JSON"}</span>
         </button>
       </header>
 
       {/* Main Content */}
-      <main id="analisis" className="relative z-10 mt-7 sm:mt-8">
-        {/* Hero Headline di ruang tenang kiri */}
-        <div className="mb-7 max-w-[460px]">
-          <h1 className="text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[#14231B] sm:text-[34px]">
+      <main id="analisis" className="relative z-10 mt-5 sm:mt-8">
+        {/* Hero Headline */}
+        <div className="mb-5 max-w-[460px] sm:mb-7">
+          <h1 className="text-[24px] font-bold leading-[1.2] tracking-[-0.025em] text-[#14231B] sm:text-[34px] sm:leading-[1.18]">
             Estimasi Kalori &amp; Makronutrisi dari Satu Foto Piring
           </h1>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#526058]">
+          <p className="mt-2 text-[13px] leading-relaxed text-[#526058] sm:mt-2.5 sm:text-sm">
             Model regresi visual EfficientNet-B0 dilatih pada 3.260 foto RGB
             overhead dari dataset Nutrition5k dan dijalankan melalui ONNX
             Runtime.
@@ -492,18 +492,18 @@ export function NutritionInstrument({
         {/* Baris Bento 1: Area Unggah Foto (7 col) + Kartu Kalori Hijau Limau (5 col) */}
         <section
           aria-label="Area unggah foto dan estimasi kalori total"
-          className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch"
+          className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12 lg:items-stretch"
         >
           {/* Kartu Kiri: Input & Pratinjau Foto */}
-          <div className="flex flex-col justify-between rounded-[24px] border border-[#E3E8DF] bg-white p-6 lg:col-span-7">
+          <div className="flex flex-col justify-between rounded-[20px] border border-[#E3E8DF] bg-white p-4 sm:rounded-[24px] sm:p-6 lg:col-span-7">
             <div>
               {/* Baris atas: Segmented Sampel + Nama File */}
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="mb-3.5 flex flex-col gap-2.5 sm:mb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
                 {sampleFiles.length > 0 ? (
                   <div
                     role="group"
                     aria-label="Pilihan foto sampel uji"
-                    className="inline-flex items-center rounded-full bg-[#F3F5F1] p-1"
+                    className="grid w-full grid-cols-3 items-center rounded-full bg-[#F3F5F1] p-1 sm:inline-flex sm:w-auto"
                   >
                     {sampleFiles.map((name, idx) => {
                       const isSelected = activeSample === name;
@@ -512,14 +512,14 @@ export function NutritionInstrument({
                           {idx > 0 && (
                             <span
                               aria-hidden="true"
-                              className="h-3.5 w-px bg-[#DCE2D8]"
+                              className="hidden h-3.5 w-px bg-[#DCE2D8] sm:inline-block"
                             />
                           )}
                           <button
                             type="button"
                             disabled={isLoading}
                             onClick={() => handleSelectSample(name)}
-                            className={`h-9 cursor-pointer rounded-full px-3.5 text-xs font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${
+                            className={`h-9 cursor-pointer rounded-full px-2 text-xs font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 sm:px-3.5 ${
                               isSelected
                                 ? "bg-white text-[#14231B] shadow-2xs"
                                 : "text-[#6B7870] hover:text-[#14231B]"
@@ -537,15 +537,15 @@ export function NutritionInstrument({
                   </span>
                 )}
 
-                <span className="inline-flex max-w-full items-center gap-2 truncate font-mono text-xs font-medium tabular-nums text-[#14231B]">
+                <span className="inline-flex w-full items-center justify-between gap-2 font-mono text-[11px] font-medium tabular-nums text-[#526058] sm:w-auto sm:max-w-full sm:justify-end sm:text-xs sm:text-[#14231B]">
                   <span className="truncate">
                     {file
                       ? `${file.name} (${formatBytes(file.size)})`
                       : "JPG / PNG / WebP, maks. 10 MB"}
                   </span>
                   <svg
-                    width="18"
-                    height="18"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -553,7 +553,7 @@ export function NutritionInstrument({
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
-                    className="shrink-0 text-[#526058]"
+                    className="shrink-0 text-[#526058] sm:h-[18px] sm:w-[18px]"
                   >
                     <rect x="3" y="3" width="18" height="18" rx="3" />
                     <circle cx="9" cy="9" r="1.5" />
@@ -574,7 +574,7 @@ export function NutritionInstrument({
                 className="sr-only"
               />
 
-              {/* Stage Upload / Pratinjau dengan Tombol Bulat Hijau Menumpang di Kanan Bawah */}
+              {/* Stage Upload / Pratinjau */}
               <div className="relative">
                 <div
                   role="button"
@@ -591,7 +591,7 @@ export function NutritionInstrument({
                   onDragOver={handleDragOver}
                   onDragLeave={handleDragLeave}
                   onDrop={handleDrop}
-                  className={`relative flex min-h-[260px] w-full flex-col items-center justify-center overflow-hidden rounded-[16px] border transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[#163B29] sm:min-h-[300px] ${
+                  className={`relative flex min-h-[220px] w-full flex-col items-center justify-center overflow-hidden rounded-[16px] border transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[#163B29] sm:min-h-[300px] ${
                     isLoading
                       ? "cursor-not-allowed border-[#E3E8DF] bg-[#F5F6F3]"
                       : isDragging
@@ -604,24 +604,24 @@ export function NutritionInstrument({
                   {/* 4 Tanda Bidik Sudut 90° */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-3.5 left-3.5 z-10 h-3 w-3 rounded-tl-[2px] border-t-[1.5px] border-l-[1.5px] border-[#526058]"
+                    className="pointer-events-none absolute top-3 left-3 z-10 h-3 w-3 rounded-tl-[2px] border-t-[1.5px] border-l-[1.5px] border-[#526058] sm:top-3.5 sm:left-3.5"
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-3.5 right-3.5 z-10 h-3 w-3 rounded-tr-[2px] border-t-[1.5px] border-r-[1.5px] border-[#526058]"
+                    className="pointer-events-none absolute top-3 right-3 z-10 h-3 w-3 rounded-tr-[2px] border-t-[1.5px] border-r-[1.5px] border-[#526058] sm:top-3.5 sm:right-3.5"
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-3.5 left-3.5 z-10 h-3 w-3 rounded-bl-[2px] border-b-[1.5px] border-l-[1.5px] border-[#526058]"
+                    className="pointer-events-none absolute bottom-3 left-3 z-10 h-3 w-3 rounded-bl-[2px] border-b-[1.5px] border-l-[1.5px] border-[#526058] sm:bottom-3.5 sm:left-3.5"
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-3.5 right-3.5 z-10 h-3 w-3 rounded-br-[2px] border-b-[1.5px] border-r-[1.5px] border-[#526058]"
+                    className="pointer-events-none absolute bottom-3 right-3 z-10 h-3 w-3 rounded-br-[2px] border-b-[1.5px] border-r-[1.5px] border-[#526058] sm:bottom-3.5 sm:right-3.5"
                   />
 
                   {!previewUrl ? (
-                    <div className="pointer-events-none flex flex-col items-center p-6 text-center">
-                      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E3E8DF] bg-white text-[#14231B]">
+                    <div className="pointer-events-none flex flex-col items-center p-5 text-center sm:p-6">
+                      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-[#E3E8DF] bg-white text-[#14231B] sm:h-12 sm:w-12">
                         <svg
                           width="18"
                           height="18"
@@ -639,7 +639,7 @@ export function NutritionInstrument({
                         </svg>
                       </div>
                       <span className="text-sm font-semibold text-[#14231B]">
-                        Tarik foto piring ke sini atau klik untuk memilih
+                        Ketuk untuk memilih atau tarik foto piring ke sini
                       </span>
                       <span className="mt-1 max-w-sm text-xs text-[#526058]">
                         Gunakan sudut foto tegak lurus 90° di atas piring agar
@@ -658,7 +658,7 @@ export function NutritionInstrument({
                       width={640}
                       height={480}
                       fetchPriority="high"
-                      className="pointer-events-none max-h-[320px] w-full object-contain p-4"
+                      className="pointer-events-none max-h-[260px] w-full object-contain p-3 sm:max-h-[320px] sm:p-4"
                     />
                   )}
                 </div>
@@ -670,7 +670,7 @@ export function NutritionInstrument({
                   onClick={openFilePicker}
                   aria-label="Unggah foto makanan dari perangkat"
                   title="Unggah foto dari perangkat"
-                  className="absolute right-4 -bottom-7 z-20 inline-flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-[#A3E635] text-[#14231B] ring-4 ring-white transition-colors duration-150 hover:bg-[#96DA28] active:bg-[#88CC1E] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="absolute right-3 -bottom-6 z-20 inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#A3E635] text-[#14231B] ring-4 ring-white transition-colors duration-150 hover:bg-[#96DA28] active:bg-[#88CC1E] disabled:cursor-not-allowed disabled:opacity-50 sm:right-4 sm:-bottom-7 sm:h-14 sm:w-14"
                 >
                   <svg
                     width="18"
@@ -693,7 +693,7 @@ export function NutritionInstrument({
               {error && (
                 <div
                   role="alert"
-                  className="mt-9 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F3C6C6] bg-[#FEF2F2] px-4 py-3 text-xs text-[#8F1D1D]"
+                  className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F3C6C6] bg-[#FEF2F2] px-4 py-3 text-xs text-[#8F1D1D] sm:mt-9"
                 >
                   <div>
                     <p className="font-semibold">Analisis gagal</p>
@@ -712,13 +712,13 @@ export function NutritionInstrument({
               )}
             </div>
 
-            {/* Baris Tombol Aksi */}
-            <div className="mt-5 flex flex-wrap items-center gap-2.5 pr-20">
+            {/* Baris Tombol Aksi: full-width rapi di HP, sebaris di desktop */}
+            <div className="mt-8 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5 sm:pr-20">
               {!previewUrl ? (
                 <button
                   type="button"
                   onClick={openFilePicker}
-                  className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[#163B29] px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#0F2A1D] active:bg-[#0A1E14]"
+                  className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#163B29] px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#0F2A1D] active:bg-[#0A1E14] sm:w-auto"
                 >
                   Pilih Foto Makanan
                 </button>
@@ -729,7 +729,7 @@ export function NutritionInstrument({
                     onClick={handleAnalyze}
                     disabled={isLoading}
                     aria-busy={isLoading}
-                    className="inline-flex h-11 cursor-pointer items-center rounded-full bg-[#163B29] px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#0F2A1D] active:bg-[#0A1E14] disabled:cursor-not-allowed disabled:bg-[#5E7468]"
+                    className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#163B29] px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#0F2A1D] active:bg-[#0A1E14] disabled:cursor-not-allowed disabled:bg-[#5E7468] sm:w-auto"
                   >
                     <span className="font-mono tabular-nums">
                       {isLoading
@@ -742,27 +742,27 @@ export function NutritionInstrument({
                     <button
                       type="button"
                       onClick={handleCancel}
-                      className="inline-flex h-11 cursor-pointer items-center rounded-full border border-[#DCE2D8] bg-white px-5 text-sm font-medium text-[#14231B] transition-colors duration-150 hover:bg-[#F3F5F1]"
+                      className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full border border-[#DCE2D8] bg-white px-5 text-sm font-medium text-[#14231B] transition-colors duration-150 hover:bg-[#F3F5F1] sm:w-auto"
                     >
                       Batalkan
                     </button>
                   ) : (
-                    <>
+                    <div className="flex items-center gap-2 sm:contents">
                       <button
                         type="button"
                         onClick={openFilePicker}
-                        className="inline-flex h-11 cursor-pointer items-center rounded-full border border-[#DCE2D8] bg-white px-5 text-sm font-medium text-[#14231B] transition-colors duration-150 hover:border-[#163B29]"
+                        className="inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-full border border-[#DCE2D8] bg-white px-5 text-sm font-medium text-[#14231B] transition-colors duration-150 hover:border-[#163B29] sm:flex-none"
                       >
                         Ganti Foto
                       </button>
                       <button
                         type="button"
                         onClick={handleReset}
-                        className="inline-flex h-11 cursor-pointer items-center rounded-full px-3 text-sm font-medium text-[#6B7870] transition-colors duration-150 hover:text-[#14231B]"
+                        className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full px-4 text-sm font-medium text-[#6B7870] transition-colors duration-150 hover:text-[#14231B] sm:px-3"
                       >
                         Hapus
                       </button>
-                    </>
+                    </div>
                   )}
                 </>
               )}
@@ -772,19 +772,19 @@ export function NutritionInstrument({
           {/* Kartu Kanan: Estimasi Energi Total (Hijau Limau) */}
           <div
             aria-live="polite"
-            className="flex flex-col justify-between rounded-[24px] bg-[#A3E635] p-6 sm:p-7 text-[#14231B] lg:col-span-5"
+            className="flex flex-col justify-between rounded-[20px] bg-[#A3E635] p-5 text-[#14231B] sm:rounded-[24px] sm:p-7 lg:col-span-5"
           >
             <div>
-              <span className="inline-flex items-center rounded-full bg-[#163B29] px-4 py-1.5 font-mono text-xs font-semibold tracking-wide text-[#D9F99D]">
+              <span className="inline-flex items-center rounded-full bg-[#163B29] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wide text-[#D9F99D] sm:px-4 sm:text-xs">
                 EFFICIENTNET-B0
               </span>
 
-              <div className="mt-7">
+              <div className="mt-5 sm:mt-7">
                 <p className="text-sm font-medium text-[#14231B]/80">
                   Estimasi Energi Total
                 </p>
-                <div className="mt-2 flex flex-wrap items-center gap-3">
-                  <span className="font-mono text-4xl font-bold tracking-tight tabular-nums text-[#14231B] sm:text-[42px]">
+                <div className="mt-1.5 flex flex-wrap items-center gap-2.5 sm:mt-2 sm:gap-3">
+                  <span className="font-mono text-[32px] font-bold leading-tight tracking-tight tabular-nums text-[#14231B] sm:text-[42px]">
                     {result ? `${result.calories.toFixed(1)} kcal` : "0.0 kcal"}
                   </span>
                   <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#14231B]">
@@ -794,7 +794,7 @@ export function NutritionInstrument({
               </div>
 
               {isLoading && (
-                <div className="mt-5 rounded-2xl bg-[#163B29] p-4 text-xs leading-relaxed text-[#ECF9D2]">
+                <div className="mt-4 rounded-2xl bg-[#163B29] p-4 text-xs leading-relaxed text-[#ECF9D2] sm:mt-5">
                   <p className="font-mono font-semibold tabular-nums">
                     Inferensi berjalan ({elapsedSec} dtk)
                   </p>
@@ -807,20 +807,20 @@ export function NutritionInstrument({
               )}
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-3">
-              <div className="rounded-[16px] bg-[#BCEE68] p-4">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:gap-3">
+              <div className="rounded-[14px] bg-[#BCEE68] p-3.5 sm:rounded-[16px] sm:p-4">
                 <span className="block text-xs font-medium text-[#14231B]/75">
                   Runtime
                 </span>
-                <span className="mt-1 block text-base font-bold text-[#14231B]">
+                <span className="mt-1 block text-sm font-bold text-[#14231B] sm:text-base">
                   {isLoading ? "Memproses" : "ONNX Aktif"}
                 </span>
               </div>
-              <div className="rounded-[16px] bg-[#BCEE68] p-4">
+              <div className="rounded-[14px] bg-[#BCEE68] p-3.5 sm:rounded-[16px] sm:p-4">
                 <span className="block text-xs font-medium text-[#14231B]/75">
                   Sudut Foto
                 </span>
-                <span className="mt-1 block text-base font-bold text-[#14231B]">
+                <span className="mt-1 block text-sm font-bold text-[#14231B] sm:text-base">
                   Overhead 90°
                 </span>
               </div>
@@ -831,10 +831,10 @@ export function NutritionInstrument({
         {/* Baris Bento 2: 3 Kartu Sejajar */}
         <section
           aria-label="Rincian makronutrisi dan panduan foto"
-          className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3"
+          className="mt-4 grid grid-cols-1 gap-4 sm:mt-5 sm:gap-5 md:grid-cols-3"
         >
           {/* Kartu Bawah 1: Proporsi Energi */}
-          <div className="flex flex-col justify-between rounded-[24px] border border-[#E3E8DF] bg-white p-6">
+          <div className="flex flex-col justify-between rounded-[20px] border border-[#E3E8DF] bg-white p-5 sm:rounded-[24px] sm:p-6">
             <div className="flex min-h-8 items-center justify-between gap-2">
               <h2 className="text-base font-bold tracking-tight text-[#14231B]">
                 Proporsi Energi
@@ -845,12 +845,10 @@ export function NutritionInstrument({
             </div>
 
             <div className="my-4 flex items-center justify-center">
-              <div className="relative flex h-[172px] w-[172px] items-center justify-center">
+              <div className="relative flex h-[164px] w-[164px] items-center justify-center sm:h-[172px] sm:w-[172px]">
                 <svg
-                  width="172"
-                  height="172"
                   viewBox="0 0 172 172"
-                  className="-rotate-90"
+                  className="h-full w-full -rotate-90"
                   aria-hidden="true"
                 >
                   <circle
@@ -901,7 +899,7 @@ export function NutritionInstrument({
                 </svg>
 
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-[22px] font-bold tracking-tight tabular-nums text-[#14231B]">
+                  <span className="text-[20px] font-bold tracking-tight tabular-nums text-[#14231B] sm:text-[22px]">
                     {result ? `${Math.round(result.calories)} kcal` : "0 kcal"}
                   </span>
                   <span className="mt-0.5 text-xs text-[#6B7870]">
@@ -952,12 +950,12 @@ export function NutritionInstrument({
           </div>
 
           {/* Kartu Bawah 2: Makronutrisi */}
-          <div className="flex flex-col justify-between rounded-[24px] border border-[#E3E8DF] bg-white p-6">
+          <div className="flex flex-col justify-between rounded-[20px] border border-[#E3E8DF] bg-white p-5 sm:rounded-[24px] sm:p-6">
             <div className="flex min-h-8 items-center justify-between gap-2">
               <h2 className="text-base font-bold tracking-tight text-[#14231B]">
                 Makronutrisi
               </h2>
-              <span className="text-2xl font-bold leading-none tracking-tight tabular-nums text-[#14231B]">
+              <span className="text-xl font-bold leading-none tracking-tight tabular-nums text-[#14231B] sm:text-2xl">
                 {totalMacroGrams !== null
                   ? `${totalMacroGrams.toFixed(1)} g`
                   : "0.0 g"}
@@ -1001,7 +999,7 @@ export function NutritionInstrument({
           </div>
 
           {/* Kartu Bawah 3: Panduan Foto */}
-          <div className="flex flex-col rounded-[24px] border border-[#E3E8DF] bg-white p-6">
+          <div className="flex flex-col rounded-[20px] border border-[#E3E8DF] bg-white p-5 sm:rounded-[24px] sm:p-6">
             <div className="flex min-h-8 items-center">
               <h2 className="text-base font-bold tracking-tight text-[#14231B]">
                 Panduan Foto

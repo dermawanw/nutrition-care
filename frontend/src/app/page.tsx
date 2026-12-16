@@ -22,7 +22,7 @@ export default function HomePage() {
   const sampleFiles = getAvailableSamples();
 
   return (
-    <div className="min-h-screen px-4 py-4 sm:px-6 sm:py-8">
+    <div className="min-h-screen sm:px-6 sm:py-8">
       <NutritionInstrument
         apiBaseUrl={API_BASE_URL}
         sampleFiles={sampleFiles}
