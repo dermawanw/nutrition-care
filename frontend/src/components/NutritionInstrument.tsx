@@ -26,6 +26,27 @@ const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const DIRECT_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const DONUT_RADIUS = 68;
 const DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_RADIUS;
+const RETRYABLE_STATUSES = new Set([502, 503, 504]);
+const MAX_ANALYZE_ATTEMPTS = 4;
+const RETRY_DELAY_MS = 3500;
+
+function sleepWithSignal(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new DOMException("Aborted", "AbortError"));
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      window.clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -109,6 +130,14 @@ export function NutritionInstrument({
     }, 1000);
     return () => window.clearInterval(timer);
   }, [isLoading]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/health", { signal: controller.signal }).catch(() => {
+      // Abaikan error warmup di latar belakang
+    });
+    return () => controller.abort();
+  }, []);
 
   function openFilePicker() {
     if (isLoading) return;
@@ -222,29 +251,40 @@ export function NutritionInstrument({
     setError(null);
     setCopied(false);
 
-    const formData = new FormData();
-    formData.append("file", file);
-
     try {
-      const res = await fetch("/api/predict", {
-        method: "POST",
-        body: formData,
-        signal: controller.signal,
-      });
+      for (let attempt = 1; attempt <= MAX_ANALYZE_ATTEMPTS; attempt++) {
+        const formData = new FormData();
+        formData.append("file", file);
 
-      if (!res.ok) {
-        let detail = `Server mengembalikan status ${res.status}.`;
-        try {
-          const payload = (await res.json()) as { detail?: string };
-          if (payload.detail) detail = payload.detail;
-        } catch {
-          // Gunakan pesan status default bila respons bukan JSON
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          body: formData,
+          signal: controller.signal,
+        });
+
+        if (
+          RETRYABLE_STATUSES.has(res.status) &&
+          attempt < MAX_ANALYZE_ATTEMPTS
+        ) {
+          await sleepWithSignal(RETRY_DELAY_MS, controller.signal);
+          continue;
         }
-        throw new Error(detail);
-      }
 
-      const data = (await res.json()) as NutritionResult;
-      setResult(data);
+        if (!res.ok) {
+          let detail = `Server mengembalikan status ${res.status}.`;
+          try {
+            const payload = (await res.json()) as { detail?: string };
+            if (payload.detail) detail = payload.detail;
+          } catch {
+            // Gunakan pesan status default bila respons bukan JSON
+          }
+          throw new Error(detail);
+        }
+
+        const data = (await res.json()) as NutritionResult;
+        setResult(data);
+        return;
+      }
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         setError("Permintaan dibatalkan. Klik Analisis Foto untuk mencoba lagi.");
